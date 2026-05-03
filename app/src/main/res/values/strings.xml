@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Retrofit</string>
+    <string name="welcome_title">Welcome!</string>
+    <string name="welcome_subtitle">Discover amazing features and start your journey with us</string>
+    <string name="get_started">Get Started</string>
+    <string name="app_logo">App Logo</string>
+    <string name="product_image">Product Image</string>
+    <string name="price">Price:</string>
+    <string name="in_stock">In Stock</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="description">Description</string>
+    <string name="additional_details">Additional Details</string>
+    <string name="brand">Brand:</string>
+    <string name="sku">SKU:</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="buy_now">Buy Now</string>
+    <string name="rating">Rating</string>
+</resources>
