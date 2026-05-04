@@ -35,15 +35,22 @@ class ProductAdapter(
             .into(flash.binding.productImage)
 
         flash.itemView.setOnClickListener {
-            onClick(product)
+            onClick?.invoke(product)
         }
     }
 
     override fun getItemCount(): Int = product.size
 
-    // Add this method to update products
+    // Add this function to update products
+    // Add this function to update products
     fun updateProducts(newProducts: List<Product>) {
-        // This requires making products a var
-        // Or create a new adapter instance
+        this.product = newProducts
+        notifyDataSetChanged()
+    }
+    // Optional: Add this for smooth updates
+    fun addProducts(newProducts: List<Product>) {
+        val startPosition = product.size
+        product = product + newProducts
+        notifyItemRangeInserted(startPosition, newProducts.size)
     }
 }
