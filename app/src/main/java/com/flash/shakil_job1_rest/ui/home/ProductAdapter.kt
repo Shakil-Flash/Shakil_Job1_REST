@@ -7,10 +7,10 @@ import com.bumptech.glide.Glide
 import com.flash.shakil_job1_rest.data.model.Product
 import com.flash.shakil_job1_rest.databinding.ItemProductBinding
 
-class PoductAdapter(
-    private val product: List<Product>,
+class ProductAdapter(
+    private var product: List<Product>,
     private val onClick: (Product) -> Unit
-) : RecyclerView.Adapter<PoductAdapter.ViewHolder>(){
+) : RecyclerView.Adapter<ProductAdapter.ViewHolder>(){
 
     inner class ViewHolder(val binding: ItemProductBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -29,11 +29,21 @@ class PoductAdapter(
 
         flash.binding.productTitle.text = product.title
         flash.binding.productPrice.text = "$${product.price}"
-        flash.binding.productCategory.text = product.category
+        flash.binding.productCategory.text = product.category?: "General"
         Glide.with(flash.itemView.context)
-            .load(product.image.firstOrNull())
+            .load(product.image)
             .into(flash.binding.productImage)
+
+        flash.itemView.setOnClickListener {
+            onClick(product)
+        }
     }
 
     override fun getItemCount(): Int = product.size
+
+    // Add this method to update products
+    fun updateProducts(newProducts: List<Product>) {
+        // This requires making products a var
+        // Or create a new adapter instance
+    }
 }

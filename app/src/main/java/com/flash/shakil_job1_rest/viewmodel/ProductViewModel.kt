@@ -9,9 +9,7 @@ import com.flash.shakil_job1_rest.data.repo.ProductRepository
 import com.flash.shakil_job1_rest.utils.Resource
 import kotlinx.coroutines.launch
 
-class ProductViewModel(
-    private val repo: ProductRepository
-): ViewModel() {
+class ProductViewModel(): ViewModel() {
 
     private val _products = MutableLiveData<Resource<List<Product>>>()
     val products: LiveData<Resource<List<Product>>> = _products
@@ -20,7 +18,7 @@ class ProductViewModel(
         viewModelScope.launch {
             _products.value = Resource.Loading()
             try {
-                val data = repo.getProducts()
+                val data = ProductRepository().getProducts()
                 _products.value = Resource.Success(data)
             } catch ( e: Exception) {
                 //Error handle
